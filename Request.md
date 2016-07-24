@@ -26,6 +26,22 @@ $server = $request->server;
 $cookie = $request->cookie;
 ```
 
+## Formulare
+
+Die Formulardaten (unabhängig von GET/POST) können wie folgt abgerufen werden:
+
+```php
+<?php
+
+use Drips\HTTP\Request;
+
+$request = Request::getInstance();
+
+$data = $request->getData(); // beinhaltet je nach Request-Methode die jeweilige DataCollection (Get, Post, ...)
+```
+
+> Die Formulardaten können geflasht werden, sodass sie auch auf der nächsten Seite zur Verfügung stehen: `$request->flashData()`.
+
 ## Session
 
 Zusätzlich zur bestehenden Session-Funktionalität gibt es auch die Möglichkeit Daten zu Flashen. Hierbei wird der Wert der Session genau für einen weiteren Request gespeichert und anschließend wieder gelöscht.
